@@ -1,0 +1,12 @@
+node_modules
+.next
+.env*
+*.tsbuildinfo
+next-env.d.ts
+.runtime
+
+.DS_Store
+.vercel/
+out/
+*.pem
+*.key
