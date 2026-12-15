@@ -1,14 +1,23 @@
 # LeadRevive AI
 
-[Try the live demo](https://andrewathanasiadis.github.io/leadrevive-ai/) · [Source code](https://github.com/AndrewAthanasiadis/leadrevive-ai)
+[Try the live AI demo on Vercel](https://leadrevive-ai-ashy.vercel.app/) · [Source code](https://github.com/AndrewAthanasiadis/leadrevive-ai)
 
-The public demo runs entirely in your browser. Select AI Assistant → Analyze lead → Generate email → Review draft. Suggestions use rules in this preview. The full Next.js application supports Supabase accounts, OpenAI and Resend with your own credentials. Run `npm run demo` to rebuild the static site in docs/.
+LeadRevive AI helps sales teams decide which deals to follow up on and what to say next. It ranks open deals by sales stage, value and time since last contact, then uses OpenAI to draft replies in English or Greek.
 
-A sales follow-up workspace built with Next.js, TypeScript and React. Start with 48 fictional leads, review a stale opportunity, adjust the suggested email, then save an approved draft or schedule the next conversation.
+**Try it without signing up**
+
+1. Open **AI Assistant**, select a sample lead and choose English or Greek.
+2. Select **Analyze lead** to see buying signals, objections and a suggested next step.
+3. Ask a question such as “How should I address the budget concern?”
+4. Select **Generate email** → **Review draft** to edit the reply. Guest mode saves drafts without sending email.
+
+The Vercel demo uses OpenAI with shared usage limits. Use fictional data only. AI requests send lead details and relevant conversation history to OpenAI.
 
 ![Overview](overview.png)
 
 ## Run locally
+
+This repository contains the Next.js, TypeScript and React app with local AI support. The hosted demo uses a separate production configuration. To rebuild the rule-based static preview in `docs/`, run `npm run demo`.
 
 Use Node 24 and npm. Run `npm ci`, then `npm run dev`. Visit http://127.0.0.1:3000. No account or API key is required. Run `npm test` for rule tests and `node tests/browser.mjs` with the server running and Chrome installed for the demo flow.
 
@@ -31,7 +40,7 @@ Set ENABLE_LOCAL_AI=true and OPENAI_API_KEY in .env.local, then restart developm
 
 Each analysis, chat request (including suggested questions) or email generation uses API credits. Requests send the selected name, company, notes, stage, value, days since contact and scheduled date to OpenAI. Chat and email generation also include the latest analysis and up to four exchanges. Keep sensitive data out of notes and chat. The workspace keeps the latest 12 exchanges per lead. Changing notes, stage, last contact or scheduled date clears the assistant session for that lead.
 
-The API key stays server-side. Production builds disable the model endpoint. Before enabling hosted AI add authentication, request quotas and tenant isolation. Rule-based priority and templates work offline from the model.
+The API key stays on the server. In this repository, the OpenAI endpoint runs only in local development. Lead scoring and rule-based templates work without an API key.
 
 Run `node tests/assistant.mjs` with Chrome and the local server running for the opt-in live test. It uses three paid API requests with synthetic data.
 
